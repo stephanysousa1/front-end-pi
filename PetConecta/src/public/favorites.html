@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Favoritos - PetConecta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 0;
+        }
+
+        .back-btn {
+            margin-bottom: 1rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            background-color: white;
+            border-radius: var(--radius);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .access-denied {
+            text-align: center;
+            padding: 4rem 1rem;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image-wrapper {
+            position: relative;
+        }
+
+        .pet-species {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .favorite-btn:hover {
+            background-color: white;
+        }
+
+        .favorite-btn i {
+            color: #6b7280;
+        }
+
+        .favorite-btn.active i {
+            color: #ef4444;
+        }
+
+        .pet-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0;
+        }
+
+        .pet-location {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .pets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header"></header>
+
+    <main style="min-height: 100vh; background-color: var(--muted-bg);">
+        <div id="accessDenied" style="display: none;">
+            <div class="access-denied">
+                <i class="fas fa-heart empty-icon"></i>
+                <h2>Acesso Restrito</h2>
+                <p style="color: var(--muted); margin-bottom: 2rem;">
+                    Você precisa estar logado como adotante para ver seus favoritos
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="login.html" class="btn btn-primary">Fazer Login</a>
+                    <a href="index.html" class="btn btn-outline">Voltar ao Início</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="favoritesContent" style="display: none;">
+            <section class="page-header">
+                <div class="container">
+                    <button class="back-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar
+                    </button>
+                    <div class="page-title">
+                        <i class="fas fa-heart" style="color: var(--primary); font-size: 2rem;"></i>
+                        <div>
+                            <h1>Meus Favoritos</h1>
+                            <p style="color: var(--muted); margin: 0;">
+                                Pets que você salvou para adoção futura
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section style="padding: 2rem 0;">
+                <div class="container">
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <i class="fas fa-heart empty-icon"></i>
+                        <h3>Nenhum favorito ainda</h3>
+                        <p style="color: var(--muted); margin-bottom: 2rem;">
+                            Comece a favoritar pets que você gostaria de adotar
+                        </p>
+                        <a href="pets.html" class="btn btn-primary">Ver Pets Disponíveis</a>
+                    </div>
+
+                    <div id="favoritesList">
+                        <div class="results-count" id="resultsCount"></div>
+                        <div class="pets-grid" id="petsGrid"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderHeader() {
+            const headerHTML = `
+                <div class="container">
+                    <div class="header-content">
+                        <a href="index.html" class="logo">
+                            <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                            <span class="logo-text">PetConecta</span>
+                        </a>
+                        <nav class="nav" id="nav">
+                            <a href="index.html" class="nav-link">Início</a>
+                            <a href="pets.html" class="nav-link">Pets Disponíveis</a>
+                            <a href="favorites.html" class="nav-link">Favoritos</a>
+                        </nav>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="loginBtn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Entrar</span>
+                            </button>
+                            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                        </div>
+                        <div class="user-menu" id="userMenu" style="display: none;">
+                            <button class="btn btn-outline user-btn" id="userBtn">
+                                <i class="fas fa-user"></i>
+                                <span id="userEmail"></span>
+                            </button>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <div class="dropdown-header">
+                                    <p id="dropdownEmail"></p>
+                                    <p class="user-type" id="dropdownUserType"></p>
+                                </div>
+                                <a href="favorites.html" class="dropdown-item" id="favoritesLink">
+                                    <i class="fas fa-heart"></i>
+                                    Meus Favoritos
+                                </a>
+                                <a href="donor-dashboard.html" class="dropdown-item" id="donorLink">
+                                    <i class="fas fa-paw"></i>
+                                    Meus Pets
+                                </a>
+                                <button class="dropdown-item" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Sair
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('header').innerHTML = headerHTML;
+        }
+
+        function renderFooter() {
+            const footerHTML = `
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-section">
+                            <div class="logo">
+                                <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                                <span class="logo-text">PetConecta</span>
+                            </div>
+                            <p>Conectando corações a patinhas desde 2025</p>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Links Rápidos</h4>
+                            <ul>
+                                <li><a href="index.html">Início</a></li>
+                                <li><a href="pets.html">Pets Disponíveis</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Redes Sociais</h4>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 PetConecta. Todos os direitos reservados.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('footer').innerHTML = footerHTML;
+        }
+
+        function checkAccess() {
+            // UC001 - Pré-condição: Usuário autenticado como adotante
+            if (!AppState.user || AppState.user.type !== 'adopter') {
+                document.getElementById('accessDenied').style.display = 'block';
+                document.getElementById('favoritesContent').style.display = 'none';
+                return false;
+            }
+            
+            document.getElementById('accessDenied').style.display = 'none';
+            document.getElementById('favoritesContent').style.display = 'block';
+            return true;
+        }
+
+        function renderFavorites() {
+            const favoritePets = AppState.getFavoritePets();
+            const petsGrid = document.getElementById('petsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const favoritesList = document.getElementById('favoritesList');
+            const resultsCount = document.getElementById('resultsCount');
+
+            if (favoritePets.length === 0) {
+                favoritesList.style.display = 'none';
+                emptyState.style.display = 'block';
+            } else {
+                favoritesList.style.display = 'block';
+                emptyState.style.display = 'none';
+                resultsCount.textContent = `${favoritePets.length} ${favoritePets.length === 1 ? 'pet favoritado' : 'pets favoritados'}`;
+                
+                petsGrid.innerHTML = favoritePets.map(pet => createPetCard(pet)).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeader();
+            renderFooter();
+            
+            if (checkAccess()) {
+                renderFavorites();
+            }
+        });
+    </script>
+</body>
+</html>

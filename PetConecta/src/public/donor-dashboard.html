@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Doador - PetConecta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 0;
+        }
+
+        .back-btn {
+            margin-bottom: 1rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-card-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        .form-card-description {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin: 0.5rem 0 0;
+        }
+
+        .form-card-body {
+            padding: 1.5rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-section-title {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            background-color: var(--muted-bg);
+            border-color: var(--primary);
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .sidebar-card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-card-body {
+            padding: 1.5rem;
+        }
+
+        .empty-pets {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .empty-pets-icon {
+            font-size: 3rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.5rem 0;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .access-denied {
+            text-align: center;
+            padding: 4rem 1rem;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header"></header>
+
+    <main style="min-height: 100vh; background-color: var(--muted-bg);">
+        <div id="accessDenied" style="display: none;">
+            <div class="access-denied">
+                <i class="fas fa-paw empty-icon"></i>
+                <h2>Acesso Restrito</h2>
+                <p style="color: var(--muted); margin-bottom: 2rem;">
+                    Você precisa estar logado como doador para acessar esta página
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="login.html" class="btn btn-primary">Fazer Login</a>
+                    <a href="index.html" class="btn btn-outline">Voltar ao Início</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboardContent" style="display: none;">
+            <section class="page-header">
+                <div class="container">
+                    <button class="back-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar
+                    </button>
+                    <div>
+                        <h1>Painel do Doador</h1>
+                        <p style="color: var(--muted); margin: 0;">
+                            Gerencie seus pets cadastrados para adoção
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section style="padding: 2rem 0;">
+                <div class="container">
+                    <div class="dashboard-grid">
+                        <!-- Form -->
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <h2 class="form-card-title">
+                                    <i class="fas fa-plus"></i>
+                                    Cadastrar Novo Pet
+                                </h2>
+                                <p class="form-card-description">
+                                    Preencha as informações do pet para disponibilizá-lo para adoção
+                                </p>
+                            </div>
+                            <div class="form-card-body">
+                                <form id="petForm" onsubmit="handlePetSubmit(event)">
+                                    <!-- Informações Básicas - UC009 -->
+                                    <div class="form-section">
+                                        <h3 class="form-section-title">Informações Básicas</h3>
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label class="form-label" for="petName">Nome do Pet *</label>
+                                                <input type="text" class="form-input" id="petName" placeholder="Ex: Thor" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="petAge">Idade *</label>
+                                                <input type="text" class="form-input" id="petAge" placeholder="Ex: 2 anos" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="petSpecies">Espécie *</label>
+                                                <select class="form-select" id="petSpecies" required>
+                                                    <option value="">Selecione</option>
+                                                    <option value="Cachorro">Cachorro</option>
+                                                    <option value="Gato">Gato</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="petGender">Sexo *</label>
+                                                <select class="form-select" id="petGender" required>
+                                                    <option value="">Selecione</option>
+                                                    <option value="Macho">Macho</option>
+                                                    <option value="Fêmea">Fêmea</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="petBreed">Raça</label>
+                                                <input type="text" class="form-input" id="petBreed" placeholder="Ex: Golden Retriever">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="petSize">Porte *</label>
+                                                <select class="form-select" id="petSize" required>
+                                                    <option value="">Selecione</option>
+                                                    <option value="Pequeno">Pequeno</option>
+                                                    <option value="Médio">Médio</option>
+                                                    <option value="Grande">Grande</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Localização -->
+                                    <div class="form-section">
+                                        <div class="form-group">
+                                            <label class="form-label" for="petLocation">Localização *</label>
+                                            <input type="text" class="form-input" id="petLocation" placeholder="Ex: São Paulo, SP" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- UC011 - Descrição do Pet -->
+                                    <div class="form-section">
+                                        <div class="form-group">
+                                            <label class="form-label" for="petDescription">Descrição do Pet</label>
+                                            <textarea class="form-textarea" id="petDescription" rows="4" placeholder="Conte sobre a personalidade, comportamento e características do pet..."></textarea>
+                                            <p style="font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem;">
+                                                Descreva o temperamento, afinidade com crianças/outros animais, necessidades especiais, etc.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Estado de Saúde -->
+                                    <div class="form-section">
+                                        <div class="form-group">
+                                            <label class="form-label" for="petHealth">Estado de Saúde</label>
+                                            <textarea class="form-textarea" id="petHealth" rows="2" placeholder="Informações sobre vacinação, castração, histórico de saúde..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- UC010 - Adicionar Fotos -->
+                                    <div class="form-section">
+                                        <div class="form-group">
+                                            <label class="form-label">Fotos do Pet</label>
+                                            <div class="upload-area">
+                                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                                <p style="color: var(--muted); margin: 0.5rem 0;">
+                                                    Clique para adicionar fotos ou arraste aqui
+                                                </p>
+                                                <p style="font-size: 0.75rem; color: var(--muted); margin: 0;">
+                                                    PNG, JPG até 5MB (máximo 5 fotos)
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                        <i class="fas fa-plus"></i>
+                                        Cadastrar Pet
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="sidebar-cards">
+                            <!-- Pets Cadastrados -->
+                            <div class="sidebar-card" style="margin-bottom: 1.5rem;">
+                                <div class="sidebar-card-header">
+                                    <h3 style="margin: 0;">Seus Pets Cadastrados</h3>
+                                    <p style="color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0;">
+                                        Pets que você cadastrou para adoção
+                                    </p>
+                                </div>
+                                <div class="sidebar-card-body">
+                                    <div class="empty-pets">
+                                        <i class="fas fa-paw empty-pets-icon"></i>
+                                        <p style="font-size: 0.875rem; color: var(--muted); margin: 0;">
+                                            Nenhum pet cadastrado ainda
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dicas -->
+                            <div class="sidebar-card">
+                                <div class="sidebar-card-header">
+                                    <h3 style="margin: 0;">Dicas</h3>
+                                </div>
+                                <div class="sidebar-card-body">
+                                    <ul class="tips-list">
+                                        <li>• Seja detalhado na descrição do pet</li>
+                                        <li>• Adicione fotos de qualidade</li>
+                                        <li>• Informe sobre vacinação e castração</li>
+                                        <li>• Mencione o temperamento do animal</li>
+                                        <li>• Seja honesto sobre necessidades especiais</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderHeader() {
+            const headerHTML = `
+                <div class="container">
+                    <div class="header-content">
+                        <a href="index.html" class="logo">
+                            <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                            <span class="logo-text">PetConecta</span>
+                        </a>
+                        <nav class="nav" id="nav">
+                            <a href="index.html" class="nav-link">Início</a>
+                            <a href="pets.html" class="nav-link">Pets Disponíveis</a>
+                            <a href="donor-dashboard.html" class="nav-link">Meus Pets</a>
+                        </nav>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="loginBtn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Entrar</span>
+                            </button>
+                            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                        </div>
+                        <div class="user-menu" id="userMenu" style="display: none;">
+                            <button class="btn btn-outline user-btn" id="userBtn">
+                                <i class="fas fa-user"></i>
+                                <span id="userEmail"></span>
+                            </button>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <div class="dropdown-header">
+                                    <p id="dropdownEmail"></p>
+                                    <p class="user-type" id="dropdownUserType"></p>
+                                </div>
+                                <a href="favorites.html" class="dropdown-item" id="favoritesLink">
+                                    <i class="fas fa-heart"></i>
+                                    Meus Favoritos
+                                </a>
+                                <a href="donor-dashboard.html" class="dropdown-item" id="donorLink">
+                                    <i class="fas fa-paw"></i>
+                                    Meus Pets
+                                </a>
+                                <button class="dropdown-item" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Sair
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('header').innerHTML = headerHTML;
+        }
+
+        function renderFooter() {
+            const footerHTML = `
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-section">
+                            <div class="logo">
+                                <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                                <span class="logo-text">PetConecta</span>
+                            </div>
+                            <p>Conectando corações a patinhas desde 2025</p>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Links Rápidos</h4>
+                            <ul>
+                                <li><a href="index.html">Início</a></li>
+                                <li><a href="pets.html">Pets Disponíveis</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Redes Sociais</h4>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 PetConecta. Todos os direitos reservados.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('footer').innerHTML = footerHTML;
+        }
+
+        function checkAccess() {
+            // UC008/UC009 - Pré-condição: Usuário autenticado como doador
+            if (!AppState.user || AppState.user.type !== 'donor') {
+                document.getElementById('accessDenied').style.display = 'block';
+                document.getElementById('dashboardContent').style.display = 'none';
+                return false;
+            }
+            
+            document.getElementById('accessDenied').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            return true;
+        }
+
+        function handlePetSubmit(event) {
+            event.preventDefault();
+            
+            // UC009 - Manter Pet (Cadastrar)
+            const petData = {
+                name: document.getElementById('petName').value,
+                age: document.getElementById('petAge').value,
+                species: document.getElementById('petSpecies').value,
+                gender: document.getElementById('petGender').value,
+                breed: document.getElementById('petBreed').value,
+                size: document.getElementById('petSize').value,
+                location: document.getElementById('petLocation').value,
+                description: document.getElementById('petDescription').value, // UC011
+                healthStatus: document.getElementById('petHealth').value
+            };
+
+            showToast('Pet cadastrado com sucesso!', 'success');
+            
+            // Clear form
+            document.getElementById('petForm').reset();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeader();
+            renderFooter();
+            checkAccess();
+        });
+    </script>
+</body>
+</html>

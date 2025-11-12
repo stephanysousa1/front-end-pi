@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets Disponíveis - PetConecta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 0;
+        }
+
+        .back-btn {
+            margin-bottom: 1rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .filters-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filters-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .filters-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        .clear-filters {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .clear-filters:hover {
+            color: var(--primary);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .pet-card {
+            position: relative;
+        }
+
+        .card-image-wrapper {
+            position: relative;
+        }
+
+        .pet-species {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .favorite-btn:hover {
+            background-color: white;
+        }
+
+        .favorite-btn i {
+            color: #6b7280;
+        }
+
+        .favorite-btn.active i {
+            color: #ef4444;
+        }
+
+        .pet-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0;
+        }
+
+        .pet-location {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .results-count {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: white;
+            border-radius: var(--radius);
+        }
+
+        @media (max-width: 1024px) {
+            .pets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header"></header>
+
+    <main style="min-height: 100vh; background-color: var(--muted-bg);">
+        <section class="page-header">
+            <div class="container">
+                <button class="back-btn" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar
+                </button>
+                <h1>Pets Disponíveis para Adoção</h1>
+                <p style="color: var(--muted); max-width: 600px;">
+                    Encontre seu novo melhor amigo entre os pets que estão esperando por um lar cheio de amor
+                </p>
+            </div>
+        </section>
+
+        <section style="padding: 2rem 0;">
+            <div class="container">
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filters-header">
+                        <h3>
+                            <i class="fas fa-filter" style="color: var(--primary);"></i>
+                            Filtrar Pets
+                        </h3>
+                        <button class="clear-filters" id="clearFilters" style="display: none;">
+                            <i class="fas fa-times"></i>
+                            Limpar
+                        </button>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Espécie</label>
+                            <select class="form-select" id="filterSpecies">
+                                <option value="">Todas</option>
+                                <option value="Cachorro">Cachorro</option>
+                                <option value="Gato">Gato</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Sexo</label>
+                            <select class="form-select" id="filterGender">
+                                <option value="">Todos</option>
+                                <option value="Macho">Macho</option>
+                                <option value="Fêmea">Fêmea</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Localização</label>
+                            <select class="form-select" id="filterLocation">
+                                <option value="">Todas</option>
+                                <option value="São Paulo, SP">São Paulo, SP</option>
+                                <option value="Rio de Janeiro, RJ">Rio de Janeiro, RJ</option>
+                                <option value="Belo Horizonte, MG">Belo Horizonte, MG</option>
+                                <option value="Curitiba, PR">Curitiba, PR</option>
+                                <option value="Porto Alegre, RS">Porto Alegre, RS</option>
+                                <option value="Salvador, BA">Salvador, BA</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Count -->
+                <div class="results-count" id="resultsCount"></div>
+
+                <!-- Pets Grid -->
+                <div class="pets-grid" id="petsGrid"></div>
+
+                <!-- No Results -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search" style="font-size: 3rem; color: var(--muted); margin-bottom: 1rem;"></i>
+                    <h3>Nenhum pet encontrado</h3>
+                    <p style="color: var(--muted); margin-bottom: 1.5rem;">
+                        Nenhum pet encontrado com os filtros selecionados.
+                    </p>
+                    <button class="btn btn-outline" onclick="clearAllFilters()">
+                        Limpar filtros
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentFilters = {
+            species: '',
+            gender: '',
+            location: ''
+        };
+
+        function renderHeader() {
+            const headerHTML = `
+                <div class="container">
+                    <div class="header-content">
+                        <a href="index.html" class="logo">
+                            <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                            <span class="logo-text">PetConecta</span>
+                        </a>
+                        <nav class="nav" id="nav">
+                            <a href="index.html" class="nav-link">Início</a>
+                            <a href="pets.html" class="nav-link">Pets Disponíveis</a>
+                            <a href="#sobre" class="nav-link">Sobre</a>
+                        </nav>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="loginBtn">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Entrar</span>
+                            </button>
+                            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                        </div>
+                        <div class="user-menu" id="userMenu" style="display: none;">
+                            <button class="btn btn-outline user-btn" id="userBtn">
+                                <i class="fas fa-user"></i>
+                                <span id="userEmail"></span>
+                            </button>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <div class="dropdown-header">
+                                    <p id="dropdownEmail"></p>
+                                    <p class="user-type" id="dropdownUserType"></p>
+                                </div>
+                                <a href="favorites.html" class="dropdown-item" id="favoritesLink">
+                                    <i class="fas fa-heart"></i>
+                                    Meus Favoritos
+                                </a>
+                                <a href="donor-dashboard.html" class="dropdown-item" id="donorLink">
+                                    <i class="fas fa-paw"></i>
+                                    Meus Pets
+                                </a>
+                                <button class="dropdown-item" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Sair
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('header').innerHTML = headerHTML;
+        }
+
+        function renderFooter() {
+            const footerHTML = `
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-section">
+                            <div class="logo">
+                                <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                                <span class="logo-text">PetConecta</span>
+                            </div>
+                            <p>Conectando corações a patinhas desde 2025</p>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Links Rápidos</h4>
+                            <ul>
+                                <li><a href="index.html">Início</a></li>
+                                <li><a href="pets.html">Pets Disponíveis</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Redes Sociais</h4>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 PetConecta. Todos os direitos reservados.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('footer').innerHTML = footerHTML;
+        }
+
+        function renderPets() {
+            const filteredPets = AppState.filterPets(currentFilters);
+            const petsGrid = document.getElementById('petsGrid');
+            const noResults = document.getElementById('noResults');
+            const resultsCount = document.getElementById('resultsCount');
+            const clearBtn = document.getElementById('clearFilters');
+
+            // Show/hide clear filters button
+            const hasActiveFilters = currentFilters.species || currentFilters.gender || currentFilters.location;
+            clearBtn.style.display = hasActiveFilters ? 'block' : 'none';
+
+            if (filteredPets.length === 0) {
+                petsGrid.style.display = 'none';
+                noResults.style.display = 'block';
+                resultsCount.textContent = '';
+            } else {
+                petsGrid.style.display = 'grid';
+                noResults.style.display = 'none';
+                resultsCount.textContent = `${filteredPets.length} ${filteredPets.length === 1 ? 'pet encontrado' : 'pets encontrados'}`;
+                
+                petsGrid.innerHTML = filteredPets.map(pet => createPetCard(pet)).join('');
+            }
+        }
+
+        function clearAllFilters() {
+            currentFilters = { species: '', gender: '', location: '' };
+            document.getElementById('filterSpecies').value = '';
+            document.getElementById('filterGender').value = '';
+            document.getElementById('filterLocation').value = '';
+            renderPets();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeader();
+            renderFooter();
+            renderPets();
+
+            // Filter change listeners
+            document.getElementById('filterSpecies').addEventListener('change', (e) => {
+                currentFilters.species = e.target.value;
+                renderPets();
+            });
+
+            document.getElementById('filterGender').addEventListener('change', (e) => {
+                currentFilters.gender = e.target.value;
+                renderPets();
+            });
+
+            document.getElementById('filterLocation').addEventListener('change', (e) => {
+                currentFilters.location = e.target.value;
+                renderPets();
+            });
+
+            document.getElementById('clearFilters').addEventListener('click', clearAllFilters);
+        });
+    </script>
+</body>
+</html>

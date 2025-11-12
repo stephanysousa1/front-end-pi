@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetConecta - Adoção Responsável de Animais</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <span class="logo-text">PetConecta</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="pets.html" class="nav-link">Pets Disponíveis</a>
+                    <a href="#sobre" class="nav-link">Sobre</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Entrar</span>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <!-- User Menu (hidden by default) -->
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="btn btn-outline user-btn" id="userBtn">
+                        <i class="fas fa-user"></i>
+                        <span id="userEmail"></span>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <div class="dropdown-header">
+                            <p id="dropdownEmail"></p>
+                            <p class="user-type" id="dropdownUserType"></p>
+                        </div>
+                        <a href="favorites.html" class="dropdown-item" id="favoritesLink">
+                            <i class="fas fa-heart"></i>
+                            Meus Favoritos
+                        </a>
+                        <a href="donor-dashboard.html" class="dropdown-item" id="donorLink">
+                            <i class="fas fa-paw"></i>
+                            Meus Pets
+                        </a>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="badge">
+                            <i class="fas fa-paw"></i>
+                            <span>Adoção responsável</span>
+                        </div>
+                        <h1 class="hero-title">
+                            Conectando <span class="text-primary">corações</span> a 
+                            <span class="text-secondary">patinhas</span>
+                        </h1>
+                        <p class="hero-description">
+                            Encontre seu novo melhor amigo ou ajude um pet a encontrar um lar cheio de amor.
+                            Cada adoção é uma vida transformada.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="pets.html" class="btn btn-primary btn-lg">
+                                <i class="fas fa-heart"></i>
+                                Quero Adotar
+                            </a>
+                            <a href="login.html" class="btn btn-outline btn-lg">
+                                Quero Doar um Pet
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-images">
+                        <div class="image-grid">
+                            <img src="https://images.unsplash.com/photo-1648799834307-97650bbf7298?w=400" alt="Cachorro feliz" class="hero-img hero-img-1">
+                            <img src="https://images.unsplash.com/photo-1710997740246-75b30937dd6d?w=400" alt="Gato fofo" class="hero-img hero-img-2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">500+</h3>
+                            <p class="stat-label">Adoções Realizadas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">150+</h3>
+                            <p class="stat-label">Pets Disponíveis</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">1000+</h3>
+                            <p class="stat-label">Famílias Felizes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Como Funciona -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Como Funciona</h2>
+                    <p>O PetConecta facilita a conexão entre pets que precisam de um lar e pessoas dispostas a adotar</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Cadastre-se</h3>
+                        <p>Crie sua conta como adotante ou doador em poucos minutos</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <h3>Encontre seu Pet</h3>
+                        <p>Navegue pelos pets disponíveis e encontre o companheiro ideal</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Adote com Amor</h3>
+                        <p>Entre em contato e inicie o processo de adoção responsável</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Faça Parte Dessa História</h2>
+                    <p>
+                        Seja você um adotante procurando um novo companheiro ou alguém que quer ajudar
+                        um pet a encontrar um lar, o PetConecta está aqui para conectar corações.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="pets.html" class="btn btn-primary btn-lg">Ver Pets Disponíveis</a>
+                        <a href="login.html" class="btn btn-outline btn-lg">Cadastrar Meu Pet</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Section -->
+        <section id="sobre" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2>Sobre o PetConecta</h2>
+                    <p>
+                        O PetConecta nasceu com a missão de facilitar a adoção responsável de animais. 
+                        Conectamos pessoas que querem adotar com pets que precisam de um lar amoroso, 
+                        criando uma ponte entre corações que se completam.
+                    </p>
+                    <p>
+                        Nossa plataforma oferece ferramentas para doadores cadastrarem seus pets com 
+                        informações detalhadas, e para adotantes encontrarem o companheiro perfeito através 
+                        de filtros inteligentes e um processo transparente de adoção.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato Section -->
+        <section id="contato" class="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <h2>Entre em Contato</h2>
+                    <p>Tem dúvidas ou sugestões? Estamos aqui para ajudar!</p>
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> contato@petconecta.com.br</p>
+                        <p><strong>Telefone:</strong> (11) 9999-9999</p>
+                        <p><strong>WhatsApp:</strong> (11) 9 9999-9999</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <span class="logo-text">PetConecta</span>
+                    </div>
+                    <p>Conectando corações a patinhas desde 2025</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="pets.html">Pets Disponíveis</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PetConecta. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

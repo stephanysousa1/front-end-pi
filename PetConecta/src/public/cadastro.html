@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro - PetConecta</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 0.75rem;
+      --input-bg: #f9fafb;
+      --background: linear-gradient(135deg, #dbeafe 0%, #fef3c7 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+      color: #1e293b;
+    }
+
+    /* ====== Container principal ====== */
+    .register-container {
+      display: flex;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      width: 100%;
+      max-width: 800px;
+      transition: all 0.3s ease;
+    }
+
+    /* ====== Lado esquerdo ====== */
+    .register-left {
+      flex: 0.9;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .register-logo {
+      width: 4rem;
+      height: 4rem;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--primary);
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.25);
+      margin-bottom: 0.75rem;
+    }
+
+    .register-left h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .register-left p {
+      color: #e0e7ff;
+      font-size: 0.9rem;
+      max-width: 220px;
+      line-height: 1.3;
+    }
+
+    /* ====== Lado direito ====== */
+    .register-right {
+      flex: 1.3;
+      padding: 2rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--primary);
+    }
+
+    .register-right h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .register-right p {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* ====== Formulário ====== */
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      color: #374151;
+    }
+
+    .form-input,
+    select {
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background-color: var(--input-bg);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+      background-color: #fff;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .btn {
+      grid-column: 1 / -1;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .signup-link {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.8rem;
+    }
+
+    .signup-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ====== Responsividade ====== */
+    @media (max-width: 850px) {
+      .register-container {
+        flex-direction: column;
+        max-width: 420px;
+      }
+
+      .register-left {
+        padding: 1.5rem 1rem;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <div class="register-left">
+      <div class="register-logo"><i class="fas fa-paw"></i></div>
+      <h2>PetConecta</h2>
+      <p>Crie sua conta e conecte corações entre humanos e pets 🐾</p>
+    </div>
+
+    <div class="register-right">
+      <a href="login.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </a>
+
+      <h2>Crie sua conta</h2>
+      <p>Cadastre-se como adotante ou doador</p>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Nome</label>
+          <input type="text" id="name" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Telefone</label>
+          <input type="tel" id="phone" class="form-input" placeholder="(00) 00000-0000" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cpf">CPF</label>
+          <input type="text" id="cpf" class="form-input" placeholder="000.000.000-00" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="user-type">Tipo de Usuario</label>
+          <select id="user-type" class="form-input" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="adopter">Adotante</option>
+            <option value="donor">Doador</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Senha</label>
+          <input type="password" id="password" class="form-input" required />
+        </div>
+
+        <div class="full-width">
+          <h3 style="margin: 1rem 0 0.4rem; font-size: 1rem;">Endereço</h3>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="street">Rua</label>
+          <input type="text" id="street" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="number">Número</label>
+          <input type="text" id="number" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cep">CEP</label>
+          <input type="text" id="cep" class="form-input" placeholder="00000-000" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="city">Cidade</label>
+          <input type="text" id="city" class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="state">Estado</label>
+          <input type="text" id="state" class="form-input" maxlength="2" placeholder="SP" required />
+        </div>
+
+        <button type="submit" class="btn">Cadastrar</button>
+
+        <p class="signup-link">
+          Já tem uma conta? <a href="login.html">Faça login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleRegister(event) {
+      event.preventDefault();
+
+      const userData = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        cpf: document.getElementById("cpf").value.trim(),
+        userType: document.getElementById("user-type").value,
+        password: document.getElementById("password").value,
+        street: document.getElementById("street").value.trim(),
+        number: document.getElementById("number").value.trim(),
+        cep: document.getElementById("cep").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value.trim(),
+      };
+
+      alert("Cadastro realizado com sucesso!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

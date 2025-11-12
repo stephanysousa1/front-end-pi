@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PetConecta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dbeafe 0%, #fef3c7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .login-logo {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .signup-link {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-top: 1rem;
+        }
+
+        .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-page">
+        <div class="login-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+            </a>
+
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h2 style="margin-bottom: 0.5rem;">Bem-vindo ao PetConecta</h2>
+                    <p style="color: var(--muted); margin: 0; font-size: 0.875rem;">
+                        Faça login para adotar um animal ou cadastrar pets para doação
+                    </p>
+                </div>
+
+                <div class="login-body">
+                    <div class="tabs">
+                        <div class="tabs-list">
+                            <button class="tab-trigger active" data-tab="adopter">
+                                <i class="fas fa-heart"></i>
+                                Adotante
+                            </button>
+                            <button class="tab-trigger" data-tab="donor">
+                                <i class="fas fa-home"></i>
+                                Doador
+                            </button>
+                        </div>
+
+                        <!-- Adopter Tab -->
+                        <div class="tab-content active" id="adopter-tab">
+                            <form id="adopterForm" onsubmit="handleAdopterLogin(event)">
+                                <div class="form-group">
+                                    <label class="form-label" for="adopter-email">Email</label>
+                                    <input 
+                                        type="email" 
+                                        class="form-input" 
+                                        id="adopter-email" 
+                                        placeholder="seu.email@exemplo.com"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adopter-password">Senha</label>
+                                    <input 
+                                        type="password" 
+                                        class="form-input" 
+                                        id="adopter-password" 
+                                        placeholder="••••••••"
+                                        required
+                                    >
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                    Entrar como Adotante
+                                </button>
+                                <p class="signup-link">
+                                    Não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
+                                </p>
+                            </form>
+                        </div>
+
+                        <!-- Donor Tab -->
+                        <div class="tab-content" id="donor-tab">
+                            <form id="donorForm" onsubmit="handleDonorLogin(event)">
+                                <div class="form-group">
+                                    <label class="form-label" for="donor-email">Email</label>
+                                    <input 
+                                        type="email" 
+                                        class="form-input" 
+                                        id="donor-email" 
+                                        placeholder="seu.email@exemplo.com"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="donor-password">Senha</label>
+                                    <input 
+                                        type="password" 
+                                        class="form-input" 
+                                        id="donor-password" 
+                                        placeholder="••••••••"
+                                        required
+                                    >
+                                </div>
+                                <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                                    Entrar como Doador
+                                </button>
+                                <p class="signup-link">
+                                    Não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const tab = trigger.dataset.tab;
+                
+                // Update triggers
+                document.querySelectorAll('.tab-trigger').forEach(t => t.classList.remove('active'));
+                trigger.classList.add('active');
+                
+                // Update content
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(`${tab}-tab`).classList.add('active');
+            });
+        });
+
+        // UC003 - Adopter Login
+        function handleAdopterLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('adopter-email').value;
+            const password = document.getElementById('adopter-password').value;
+            
+            if (AppState.login(email, password, 'adopter')) {
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }
+        }
+
+        // UC003 - Donor Login
+        function handleDonorLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('donor-email').value;
+            const password = document.getElementById('donor-password').value;
+            
+            if (AppState.login(email, password, 'donor')) {
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
